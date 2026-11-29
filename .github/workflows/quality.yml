@@ -195,12 +195,13 @@ jobs:
         run: npm run check:migrations
 
       # Сайт — ровно отслеживаемые файлы этой версии, как их отдавала
-      # публикация из ветки, без служебных файлов репозитория.
+      # публикация из ветки, без служебных файлов репозитория. Папку
+      # proxy/ выкладывает Vercel, на сайте ей делать нечего.
       - name: Assemble site
         run: |
           mkdir _site
           git archive HEAD | tar -x -C _site
-          rm -rf _site/.github _site/.gitignore _site/docs/manual/.gitignore
+          rm -rf _site/.github _site/.gitignore _site/docs/manual/.gitignore _site/proxy
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

@@ -254,9 +254,11 @@ differently from one network to the next:
 - **Supabase** (`*.supabase.co`) sits behind Cloudflare, filtered in
   Russia since June 2025 — sometimes a hard block, sometimes a response
   that stops after the first kilobytes and hangs.
-- **The proxy** (`shift-register-supabase-proxy.vercel.app`, repo
-  `emilsvifullin/shift-register-supabase-proxy`) is plain Vercel rewrites
-  for `/auth/v1`, `/rest/v1` and `/functions/v1`. It exists because of the
+- **The proxy** (`shift-register-supabase-proxy.vercel.app`, folder
+  `proxy/` of this repository, deployed by Vercel with that folder as the
+  project's Root Directory and left out of the Pages site) is plain Vercel
+  rewrites for `/auth/v1`, `/rest/v1` and `/functions/v1`. Vercel builds
+  only when `proxy/` changes. It exists because of the
   Cloudflare filtering, but Vercel is itself filtered by some operators,
   mobile ones first of all.
 - **supabase-js** used to come from jsDelivr, which is Cloudflare too.

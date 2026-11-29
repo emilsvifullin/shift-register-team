@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/auth/v1/:path*",
+      "destination": "https://rxosovinouuonwrrzigs.supabase.co/auth/v1/:path*"
+    },
+    {
+      "source": "/rest/v1/:path*",
+      "destination": "https://rxosovinouuonwrrzigs.supabase.co/rest/v1/:path*"
+    },
+    {
+      "source": "/functions/v1/:path*",
+      "destination": "https://rxosovinouuonwrrzigs.supabase.co/functions/v1/:path*"
+    }
+  ]
+}
